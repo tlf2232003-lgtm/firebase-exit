@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none';">
+  <title>FirebaseExit — Offline Firebase Studio Export &amp; .idx Auditor</title>
+  <meta name="description" content="Audit Firebase Studio export ZIPs offline before the Mar 22, 2027 shutdown: mask .env secrets, check .idx configs &amp; back up /home/user/.idx/ai. Zero upload.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="FirebaseExit: Check Firebase Studio Export ZIPs Offline Before Mar 22, 2027">
+  <meta property="og:description" content="Complements studio:export &amp; Google Antigravity/AI Studio: scan local ZIPs for .env leaks (masked), .idx configs &amp; missing /home/user/.idx/ai chats.">
+  <meta property="og:url" content="https://tlf2232003-lgtm.github.io/firebase-exit/">
+  <meta property="og:image" content="https://tlf2232003-lgtm.github.io/firebase-exit/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://tlf2232003-lgtm.github.io/firebase-exit/og-image.png">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div class="badge-row">
+        <span class="pill ok">100% Offline · CSP connect-src 'none'</span>
+        <span class="pill danger">Studio Shutdown: 2027-03-22 (85 Days)</span>
+        <span class="pill ok">Deployed Apps, Firestore &amp; Auth Unaffected</span>
+        <span class="pill info" id="proStatusBadge">Free Mode — $15</span>
+      </div>
+      <h1>Firebase Studio Shutdown (Mar 22, 2027) — Offline Export .zip &amp; Secret Auditor</h1>
+      <p class="sub">
+        Inspect your exported <strong>Firebase Studio</strong> <code>.zip</code> archive locally before <strong>March 22, 2027</strong> (when remaining Studio workspace data is permanently deleted): flag <code>.env</code> and key files before pushing to Git (without ever displaying secret values), inspect <code>.idx/dev.nix</code>, and check whether agent chat history from <code>/home/user/.idx/ai</code> was backed up.
+      </p>
+      <div class="notice-box official-free">
+        <strong>Official Free Google Export &amp; Migration Paths (<a href="https://firebase.google.com/docs/studio/migrating-project" target="_blank" rel="noopener noreferrer">Migration Docs</a> &amp; <a href="https://firebase.google.com/support/release-notes/firebase-studio" target="_blank" rel="noopener noreferrer">Release Notes</a>):</strong>
+        Only <strong>Firebase Studio</strong> dev environment data is deleted on <code>2027-03-22</code> — <strong>deployed Firebase apps, Cloud Firestore, Authentication, and App Hosting are unaffected</strong>. Official free migration destinations are <strong>Google Antigravity</strong> and <strong>Google AI Studio</strong>, alongside official <strong>Zip and Download</strong> and <code>npx firebase-tools@latest studio:export</code> (optimized for Next.js, Flutter, and Angular). <em>Honest offline scope:</em> this tool complements official exports by checking your downloaded archive locally; it does not replace official export and cannot guarantee a drafted devcontainer runs locally without manual review.
+      </div>
+    </header>
+
+    <div class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="tab-zip" role="tab">1. Export .zip Secret &amp; .idx Auditor</button>
+      <button class="tab-btn" data-tab="tab-nix" role="tab">2. .idx/dev.nix Draft &amp; .env Key Scrubber</button>
+      <button class="tab-btn" data-tab="tab-scope" role="tab">3. Official Shutdown Timeline &amp; Scope</button>
+    </div>
+
+    <section id="tab-zip" class="panel active">
+      <div class="card">
+        <h2>Audit Exported Firebase Studio <code>.zip</code> Offline (Zero Uploads, Never Shows <code>.env</code> Values)</h2>
+        <div id="zipDropzone" class="dropzone">
+          <strong>Drop your exported Firebase Studio <code>.zip</code> here</strong> or click to browse (reads ZIP Central Directory filenames locally only)
+          <input type="file" id="zipPicker" accept=".zip" style="display:none;">
+        </div>
+        <div class="btn-row">
+          <button class="btn secondary" id="loadZipSampleBtn">Load Synthetic Studio Export .zip Sample</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Pre-Git Secret Flags, <code>.idx</code> Files &amp; Chat History Check</h3>
+        <div id="zipSummary" class="grid-4" style="margin-bottom:14px;"></div>
+        <div id="aiChatReminder" class="notice-box" style="margin-bottom:14px;display:none;"></div>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr><th>Category</th><th>Archive Path</th><th>Action / Guidance</th></tr>
+            </thead>
+            <tbody id="zipTableBody">
+              <tr><td colspan="3" style="color:#94a3b8;">Drop an exported Firebase Studio <code>.zip</code> or load the synthetic sample to inspect filenames locally.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-nix" class="panel">
+      <div class="grid-2">
+        <div class="card">
+          <h2>Draft Starter <code>devcontainer.json</code> from <code>.idx/dev.nix</code></h2>
+          <p style="color:#cbd5e1;font-size:13px;margin-top:0;">
+            Paste your <code>.idx/dev.nix</code> to list Nix packages and generate a starter <code>.devcontainer/devcontainer.json</code> draft (manual verification required; offline conversion cannot guarantee local execution).
+          </p>
+          <textarea id="nixInput" placeholder="Paste .idx/dev.nix contents here (e.g., packages = [ pkgs.nodejs_22 pkgs.python3 ];)..."></textarea>
+          <div class="btn-row">
+            <button class="btn" id="draftDevBtn">Generate Starter Draft</button>
+            <button class="btn secondary" id="loadNixSampleBtn">Load Sample dev.nix</button>
+          </div>
+          <pre class="code-box" id="devDraftOut" style="margin-top:12px;">// Starter .devcontainer/devcontainer.json draft will appear here</pre>
+        </div>
+
+        <div class="card">
+          <h2>Scrub <code>.env</code> into Safe <code>.env.example</code> (Values Never Displayed)</h2>
+          <p style="color:#cbd5e1;font-size:13px;margin-top:0;">
+            Per Google's migration guidance, remove <code>.env</code> and API keys before pushing to Git. Paste <code>.env</code> lines here to extract <strong>key names only</strong> — values are stripped immediately and never rendered.
+          </p>
+          <textarea id="envInput" placeholder="Paste .env lines here (values are never shown in output)..."></textarea>
+          <div class="btn-row">
+            <button class="btn" id="scrubEnvBtn">Extract Key Names Only</button>
+            <button class="btn secondary" id="loadEnvSampleBtn">Load Synthetic Sample</button>
+          </div>
+          <pre class="code-box" id="envExampleOut" style="margin-top:12px;"># Safe .env.example (values stripped) will appear here</pre>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-scope" class="panel">
+      <div class="grid-2">
+        <div class="card">
+          <h2>Verified Firebase Studio Timeline</h2>
+          <ul style="color:#cbd5e1;font-size:13.5px;padding-left:18px;margin-top:0;">
+            <li><strong>2026-06-22:</strong> New Firebase Studio workspace creation and new sign-ups ended.</li>
+            <li><strong>2026-12-02:</strong> Workspace sharing disabled — only the workspace owner can open, export, or migrate.</li>
+            <li><strong>2027-03-22 (85 days away):</strong> Firebase Studio shuts down and remaining <strong>Studio workspace data</strong> is permanently deleted and unrecoverable.</li>
+            <li><strong>Unaffected Services:</strong> Deployed Firebase apps continue running. <strong>Cloud Firestore, Authentication, App Hosting</strong>, and other core Firebase services are <strong>not</strong> affected.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h2>Official Destinations vs Local Editors</h2>
+          <ul style="color:#cbd5e1;font-size:13.5px;padding-left:18px;margin-top:0;">
+            <li><strong>Official Migration Destinations:</strong> <strong>Google Antigravity</strong> and <strong>Google AI Studio</strong>.</li>
+            <li><strong>Official Free Export Tools:</strong> Workspace <strong>Zip and Download</strong>, or <code>npx firebase-tools@latest studio:export</code> (optimized for <strong>Next.js</strong>, <strong>Flutter</strong>, and <strong>Angular</strong>; other frameworks may need manual tweaks).</li>
+            <li><strong>Agent Chat History:</strong> Not included in the current export <code>.zip</code> — copy <code>/home/user/.idx/ai</code> from inside your workspace before <code>2027-03-22</code> if you want to keep it.</li>
+            <li><strong>Local Editors (Cursor / VS Code):</strong> Can open standard exported source code, but are not officially named migration destinations.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="pro-box">
+      <div class="grid-2" style="align-items:center;">
+        <div>
+          <h2 style="margin:0 0 8px;">FirebaseExit Pro Offline Kit — $15 One-Time</h2>
+          <p style="color:#cbd5e1;font-size:14px;margin:0 0 12px;">
+            Export a redacted pre-Git secret &amp; <code>.idx</code> migration checklist (<code>.md</code> / <code>.json</code>) plus the <code>2027-03-22</code> shutdown <code>.ics</code> calendar reminder completely offline.
+          </p>
+          <div class="btn-row">
+            <button class="btn" id="exportMdBtn" disabled>Export Migration Report (.md)</button>
+            <button class="btn secondary" id="exportJsonBtn" disabled>Export JSON (.json)</button>
+            <button class="btn secondary" id="exportIcsBtn" disabled>Export 2027-03-22 Reminder (.ics)</button>
+          </div>
+        </div>
+        <div>
+          <label for="licenseInput" style="font-size:13px;color:#cbd5e1;display:block;margin-bottom:6px;">Have a Pro Offline License Key?</label>
+          <div style="display:flex;gap:8px;">
+            <input type="text" id="licenseInput" placeholder="FBEX-PRO-XXXX">
+            <button class="btn" id="unlockBtn" style="white-space:nowrap;">Unlock</button>
+          </div>
+          <div id="unlockMsg" style="font-size:12px;margin-top:6px;color:#94a3b8;">Zero telemetry. License check runs 100% locally in your browser.</div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <strong>FirebaseExit</strong> is an independent, 100% offline browser utility (strict CSP <code>connect-src 'none'</code>, zero uploads, never displays <code>.env</code> values, zero unverified Vercel/Railway/Supabase affiliate links). Not affiliated with Google LLC.
+    </footer>
+  </div>
+
+  <script src="assets/config.js"></script>
+  <script src="assets/affiliates.js"></script>
+  <script src="assets/engine.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
