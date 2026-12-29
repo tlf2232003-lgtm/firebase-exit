@@ -6,7 +6,7 @@
 
   let lastZipAudit = null;
   let lastNixDraft = null;
-  let isPro = false;
+  let isPro = (typeof window !== "undefined" && !!window.FIREBASEEXIT_CONFIG && window.FIREBASEEXIT_CONFIG.offlinePro === true);
 
   const $ = (id) => document.getElementById(id);
 
@@ -155,22 +155,7 @@
   }
 
   function initPro() {
-    const saved = localStorage.getItem("firebaseexit_pro_key");
-    if (saved && /^FBEX-PRO-[A-Z0-9]{4,}$/i.test(saved)) {
-      setProUnlocked(true);
-      $("licenseInput").value = saved;
-      $("unlockMsg").textContent = "Pro Offline Kit unlocked locally.";
-    }
-    $("unlockBtn").addEventListener("click", () => {
-      const key = ($("licenseInput").value || "").trim().toUpperCase();
-      if (/^FBEX-PRO-[A-Z0-9]{4,}$/.test(key)) {
-        localStorage.setItem("firebaseexit_pro_key", key);
-        setProUnlocked(true);
-        $("unlockMsg").textContent = "Pro Offline Kit unlocked locally (zero network calls).";
-      } else {
-        $("unlockMsg").textContent = "Enter a valid license key formatted as FBEX-PRO-XXXX.";
-      }
-    });
+    setProUnlocked((typeof window !== "undefined" && !!window.FIREBASEEXIT_CONFIG && window.FIREBASEEXIT_CONFIG.offlinePro === true));
     $("exportMdBtn").addEventListener("click", () => {
       if (!isPro) return;
       downloadFile("firebaseexit-migration-checklist.md", buildMarkdownReport(), "text/markdown");
@@ -213,4 +198,35 @@
   } else {
     init();
   }
+})();
+
+;(function () {
+  function renderProPurchase() {
+    var cfg = window.FIREBASEEXIT_CONFIG || {};
+    var box = document.getElementById("pro-purchase");
+    if (!box) return;
+    var price = cfg.proPriceLabel || ("$" + (cfg.proPriceUsd || cfg.priceUsd));
+    if (!/one[ -]?time/i.test(price)) price += " one-time";
+    document.getElementById("pro-purchase-price").textContent = price;
+    var target = document.getElementById("pro-checkout");
+    target.textContent = "";
+    var url = typeof cfg.checkoutUrl === "string" ? cfg.checkoutUrl.trim() : "";
+    if (url && /^https:\/\//i.test(url)) {
+      var link = document.createElement("a");
+      link.id = "pro-get-link";
+      link.className = "btn";
+      link.href = url;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.textContent = "Get Pro";
+      target.appendChild(link);
+    } else {
+      target.textContent = "Coming soon on SellApp";
+    }
+    if (cfg.offlinePro === true) {
+      target.textContent = "You are using the Pro offline package.";
+    }
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", renderProPurchase);
+  else renderProPurchase();
 })();
